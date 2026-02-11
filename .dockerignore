@@ -2,4 +2,7 @@ node_modules
 npm-debug.log
 .env
 dist
+.tsbuildinfo
+.tsbuildinfo.*
+tsconfig.build.tsbuildinfo
 .git

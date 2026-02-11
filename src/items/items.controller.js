@@ -1,10 +1,10 @@
-const { Body, Controller, Delete, Get, Param, Patch, Post, NotFoundException } =
+const { Body, Controller, Delete, Get, Param, Patch, Post, NotFoundException, Inject } =
   require('@nestjs/common');
 const { ItemsService } = require('./items.service');
 
 @Controller('items')
 class ItemsController {
-  constructor(itemsService) {
+  constructor(@Inject(ItemsService) itemsService) {
     this.itemsService = itemsService;
   }
 
