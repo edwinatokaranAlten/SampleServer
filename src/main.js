@@ -3,12 +3,20 @@ require('reflect-metadata');
 const { NestFactory } = require('@nestjs/core');
 const { AppModule } = require('./app.module');
 const { ValidationPipe } = require('@nestjs/common');
+const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 
 async function bootstrap() {
   // Create Nest app
   const app = await NestFactory.create(AppModule);
+
+  // Enforce JSON bodies and set size limit
+  app.use(express.json({ limit: '1mb' }));
+  app.use((req, res, next) => {
+    if (req.is('application/json')) return next();
+    res.status(415).send('Content-Type must be application/json');
+  });
 
   // Enable CORS
   app.use(cors());
