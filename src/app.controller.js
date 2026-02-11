@@ -11,6 +11,8 @@ class AppController {
   getRoot() {
     return this.appService.getHello();
   }
+
+  
 }
 
 module.exports = { AppController };
